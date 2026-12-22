@@ -169,21 +169,41 @@ if (linha)
     linha.append(item);
   });
 const anos = buscar(".years span");
+
 if (
   anos &&
   !matchMedia("(prefers-reduced-motion: reduce)").matches &&
   "IntersectionObserver" in window
 ) {
   const total = Number(anos.textContent);
-  const ob = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) {
-      ob.disconnect();
-      let n = 0;
-      const t = setInterval(() => {
-        anos.textContent = ++n;
-        if (n >= total) clearInterval(t);
-      }, 28);
+  const duracao = 1500;
+
+  const observer = new IntersectionObserver(([entrada]) => {
+    if (entrada.isIntersecting) {
+      observer.disconnect();
+
+      let inicio = null;
+
+      function animar(tempo) {
+        if (inicio === null) inicio = tempo;
+
+        const progresso = Math.min(
+          (tempo - inicio) / duracao,
+          1
+        );
+
+        const suavizacao = 1 - Math.pow(1 - progresso, 3);
+
+        anos.textContent = Math.round(total * suavizacao);
+
+        if (progresso < 1) {
+          requestAnimationFrame(animar);
+        }
+      }
+
+      requestAnimationFrame(animar);
     }
   });
-  ob.observe(anos);
+
+  observer.observe(anos);
 }

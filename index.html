@@ -3,59 +3,124 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>
       Refrigeração para transportes pesados e cargas | Zequinha Refrigeração
     </title>
+
     <meta
       name="description"
       content="Refrigeração para transportes pesados e cargas. Instalação e manutenção de ar-condicionado em caminhões, vans e ônibus."
     />
+
     <meta
       property="og:title"
       content="Refrigeração para transportes pesados e cargas | Zequinha Refrigeração"
     />
+
     <meta
       property="og:description"
       content="Refrigeração para transportes pesados e cargas. Instalação e manutenção de ar-condicionado em caminhões, vans e ônibus."
     />
+
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
+
     <meta
       name="twitter:title"
       content="Refrigeração para transportes pesados e cargas | Zequinha Refrigeração"
     />
+
     <meta
       name="twitter:description"
       content="Refrigeração para transportes pesados e cargas. Instalação e manutenção de ar-condicionado em caminhões, vans e ônibus."
     />
+
     <meta
       name="twitter:image"
       content="https://exemplo.invalid/imagens/empresa/estrada.webp"
     />
+
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="css/site.css" />
     <link rel="canonical" href="https://exemplo.invalid/" />
+
     <meta
       property="og:image"
       content="https://exemplo.invalid/imagens/empresa/estrada.webp"
     />
-    <script src="dados/empresa.js" defer></script>
+
+    <!-- Informações da empresa -->
+    <script src="dados/empresa.js"></script>
+
+    <!-- Remove apenas o outdoor, o boné e a camiseta -->
+    <script>
+      {
+        const excluir = new Set([
+          "imagens/marca/14.webp",
+          "imagens/marca/15.webp",
+          "imagens/marca/16.webp"
+        ]);
+
+        for (let i = gallery.length - 1; i >= 0; i--) {
+          if (excluir.has(gallery[i][1])) {
+            gallery.splice(i, 1);
+          }
+        }
+      }
+    </script>
+
+    <style>
+      .gallery:empty {
+        display: none;
+      }
+    </style>
+
     <script src="dados/produtos.js" defer></script>
     <script src="js/site.js" defer></script>
     <script src="js/catalogo.js" defer></script>
   </head>
+
   <body>
     <a class="skip" href="#main">Ir ao conteúdo</a>
+
+    <!-- Ícones reutilizáveis -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <symbol id="icone-seta" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+
+      <symbol id="icone-whatsapp" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M1 23l1.6-5.7A10.9 10.9 0 1 1 7 21.5zm6.3-3.5a9 9 0 1 0-2.7-2.6l-1 3.5zM8 6.8q1-.4 1.4.5l1 2.3q.2.4-.9 1.7 1.1 2.2 3.8 3.3l1.2-1.4q.3-.3 2.9 1 .6.3.1 1.7-1.2 2.2-4.6.9-4-1.5-6-5.5Q5.5 8.6 8 6.8"
+        />
+      </symbol>
+    </svg>
+
+    <!-- CABEÇALHO -->
     <header>
       <div class="wrap bar">
-        <a class="logo" href="index.html"
-          ><img
+        <a class="logo" href="index.html">
+          <img
             alt="Zequinha Refrigeração"
-            loading="lazy"
             width="196"
             height="36"
-            src="imagens/marca/logo.svg" /></a
-        ><button class="menu" aria-expanded="false" aria-label="Menu">
+            src="imagens/marca/logo.svg"
+          />
+        </a>
+
+        <button
+          class="menu"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -66,48 +131,51 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="lucide lucide-menu"
             aria-hidden="true"
           >
-            <path d="M4 5h16"></path>
-            <path d="M4 12h16"></path>
-            <path d="M4 19h16"></path>
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
           </svg>
         </button>
-        <nav class="">
-          <a aria-current="page" href="index.html">Início</a
-          ><a href="estoque.html">Estoque</a
-          ><a href="historia.html">Nossa História</a
-          ><a href="sobre.html">Sobre Nós</a
-          ><a href="experiencia.html">Experiência</a
-          ><a href="contato.html">Contato</a>
+
+        <nav>
+          <a aria-current="page" href="index.html">Início</a>
+          <a href="estoque.html">Estoque</a>
+          <a href="historia.html">Nossa História</a>
+          <a href="sobre.html">Sobre Nós</a>
+          <a href="experiencia.html">Experiência</a>
+          <a href="contato.html">Contato</a>
         </nav>
+
         <a
           class="btn whats"
           aria-label="WhatsApp pendente de cadastro. Ver contatos"
           title="WhatsApp pendente de cadastro. Ver contatos"
           href="contato.html#canais"
           data-whatsapp=""
-          ><svg
+        >
+          <svg
             aria-hidden="true"
             width="23"
             height="23"
             viewBox="0 0 24 24"
             fill="currentColor"
           >
-            <path
-              fill-rule="evenodd"
-              d="M1 23l1.6-5.7A10.9 10.9 0 1 1 7 21.5zm6.3-3.5a9 9 0 1 0-2.7-2.6l-1 3.5zM8 6.8q1-.4 1.4.5l1 2.3q.2.4-.9 1.7 1.1 2.2 3.8 3.3l1.2-1.4q.3-.3 2.9 1 .6.3.1 1.7-1.2 2.2-4.6.9-4-1.5-6-5.5Q5.5 8.6 8 6.8"
-            ></path></svg
-          >WhatsApp</a
-        >
+            <use href="#icone-whatsapp"></use>
+          </svg>
+          WhatsApp
+        </a>
       </div>
     </header>
+
     <main id="main">
+
+      <!-- SEÇÃO PRINCIPAL -->
       <section class="hero dark">
         <div class="wrap">
-          <small
-            ><svg
+          <small>
+            <svg
               xmlns="http://www.w3.org/2000/svg"
               width="21"
               height="21"
@@ -117,34 +185,40 @@
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="lucide lucide-snowflake"
               aria-hidden="true"
             >
-              <path d="m10 20-1.25-2.5L6 18"></path>
-              <path d="M10 4 8.75 6.5 6 6"></path>
-              <path d="m14 20 1.25-2.5L18 18"></path>
-              <path d="m14 4 1.25 2.5L18 6"></path>
-              <path d="m17 21-3-6h-4"></path>
-              <path d="m17 3-3 6 1.5 3"></path>
-              <path d="M2 12h6.5L10 9"></path>
-              <path d="m20 10-1.5 2 1.5 2"></path>
-              <path d="M22 12h-6.5L14 15"></path>
-              <path d="m4 10 1.5 2L4 14"></path>
-              <path d="m7 21 3-6-1.5-3"></path>
-              <path d="m7 3 3 6h4"></path></svg
-            >Zequinha Refrigeração</small
-          >
+              <path d="m10 20-1.25-2.5L6 18" />
+              <path d="M10 4 8.75 6.5 6 6" />
+              <path d="m14 20 1.25-2.5L18 18" />
+              <path d="m14 4 1.25 2.5L18 6" />
+              <path d="m17 21-3-6h-4" />
+              <path d="m17 3-3 6 1.5 3" />
+              <path d="M2 12h6.5L10 9" />
+              <path d="m20 10-1.5 2 1.5 2" />
+              <path d="M22 12h-6.5L14 15" />
+              <path d="m4 10 1.5 2-1.5 2" />
+              <path d="m7 21 3-6-1.5-3" />
+              <path d="m7 3 3 6h4" />
+            </svg>
+
+            Zequinha Refrigeração
+          </small>
+
           <h1>
-            Refrigerando seu<br />trajeto, <em>seja ele<br />qual for!</em>
+            Refrigerando seu<br />
+            trajeto, <em>seja ele<br />qual for!</em>
           </h1>
+
           <p>
-            Climatização e refrigeração para transportes pesados e cargas, da
-            cabine ao baú.
+            Climatização e refrigeração para transportes pesados e cargas,
+            da cabine ao baú.
           </p>
+
           <div class="actions">
-            <a class="btn" href="estoque.html"
-              >Conheça nosso estoque<svg
-                xmlns="http://www.w3.org/2000/svg"
+            <a class="btn" href="estoque.html">
+              Conheça nosso estoque
+
+              <svg
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -153,14 +227,16 @@
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-arrow-right"
                 aria-hidden="true"
               >
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path></svg></a
-            ><a class="btn outline" href="contato.html"
-              >Fale conosco<svg
-                xmlns="http://www.w3.org/2000/svg"
+                <use href="#icone-seta"></use>
+              </svg>
+            </a>
+
+            <a class="btn outline" href="contato.html">
+              Fale conosco
+
+              <svg
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -169,15 +245,19 @@
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-arrow-right"
                 aria-hidden="true"
               >
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path></svg
-            ></a>
+                <use href="#icone-seta"></use>
+              </svg>
+            </a>
           </div>
-          <a href="#empresa" class="down" aria-label="Conheça a empresa"
-            ><svg
+
+          <a
+            href="#empresa"
+            class="down"
+            aria-label="Conheça a empresa"
+          >
+            <svg
               xmlns="http://www.w3.org/2000/svg"
               width="19"
               height="19"
@@ -187,14 +267,18 @@
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="lucide lucide-arrow-down"
               aria-hidden="true"
             >
-              <path d="M12 5v14"></path>
-              <path d="m19 12-7 7-7-7"></path></svg></a
-          ><span class="credit">Imagem ilustrativa</span>
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+
+          <span class="credit">Imagem ilustrativa</span>
         </div>
       </section>
+
+      <!-- SERVIÇOS -->
       <div class="strip wrap">
         <div>
           <svg
@@ -207,14 +291,16 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="lucide lucide-wind"
             aria-hidden="true"
           >
-            <path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path>
-            <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path>
-            <path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></svg
-          >Climatização de cabines
+            <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+            <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+            <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
+          </svg>
+
+          Climatização de cabines
         </div>
+
         <div>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -226,20 +312,22 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="lucide lucide-truck"
             aria-hidden="true"
           >
             <path
               d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"
-            ></path>
-            <path d="M15 18H9"></path>
+            />
+            <path d="M15 18H9" />
             <path
               d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"
-            ></path>
-            <circle cx="17" cy="18" r="2"></circle>
-            <circle cx="7" cy="18" r="2"></circle></svg
-          >Refrigeração de cargas
+            />
+            <circle cx="17" cy="18" r="2" />
+            <circle cx="7" cy="18" r="2" />
+          </svg>
+
+          Refrigeração de cargas
         </div>
+
         <div>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -251,28 +339,35 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="lucide lucide-wrench"
             aria-hidden="true"
           >
             <path
-              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"
-            ></path></svg
-          >Instalação e manutenção
+              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a2.999 2.999 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.541.662.219.984z"
+            />
+          </svg>
+
+          Instalação e manutenção
         </div>
       </div>
+
+      <!-- SOBRE A EMPRESA -->
       <section id="empresa" class="pale">
         <div class="wrap split">
           <div>
             <small>Sobre nós</small>
+
             <h2>Ao lado de quem vive na estrada</h2>
+
             <p data-intro="">
-              A Zequinha Refrigeração trabalha com instalação e manutenção de
-              ar-condicionado em caminhões, vans e ônibus e com refrigeração de
-              cargas.
+              A Zequinha Refrigeração trabalha com instalação e manutenção
+              de ar-condicionado em caminhões, vans e ônibus e com
+              refrigeração de cargas.
             </p>
-            <a class="btn" href="sobre.html"
-              >Conheça a Zequinha<svg
-                xmlns="http://www.w3.org/2000/svg"
+
+            <a class="btn" href="sobre.html">
+              Conheça a Zequinha
+
+              <svg
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -281,30 +376,40 @@
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-arrow-right"
                 aria-hidden="true"
               >
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path></svg
-            ></a>
+                <use href="#icone-seta"></use>
+              </svg>
+            </a>
           </div>
+
           <div class="years">
-            <b><span>30</span> anos</b>Marco comemorativo da Zequinha
+            Desde
+            <b><span>1994</span></b>
+            atuando no mercado
           </div>
         </div>
       </section>
+
+      <!-- DESTAQUES DO ESTOQUE -->
       <section class="wrap">
         <small>Catálogo</small>
+
         <h2>Destaques do estoque</h2>
+
         <p id="aviso">
-          Itens de exemplo para demonstrar o catálogo. Estoque real pendente de
-          cadastro.
+          Itens de exemplo para demonstrar o catálogo.
+          Estoque real pendente de cadastro.
         </p>
+
         <div role="status"></div>
+
         <div class="grid"></div>
-        <a class="btn" href="estoque.html"
-          >Ver estoque completo<svg
-            xmlns="http://www.w3.org/2000/svg"
+
+        <a class="btn" href="estoque.html">
+          Ver estoque completo
+
+          <svg
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -313,25 +418,30 @@
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="lucide lucide-arrow-right"
             aria-hidden="true"
           >
-            <path d="M5 12h14"></path>
-            <path d="m12 5 7 7-7 7"></path></svg
-        ></a>
+            <use href="#icone-seta"></use>
+          </svg>
+        </a>
       </section>
+
+      <!-- NOSSA HISTÓRIA -->
       <section class="dark">
         <div class="wrap split">
           <div>
             <small>Nossa história</small>
-            <h2>Três décadas de refrigeração</h2>
+
+            <h2>Mais de 3 décadas de refrigeração</h2>
+
             <p>
               O selo de 30 anos celebra o caminho que percorremos com
               caminhoneiros, agricultores e transportadoras.
             </p>
-            <a class="btn" href="historia.html"
-              >Ver linha do tempo<svg
-                xmlns="http://www.w3.org/2000/svg"
+
+            <a class="btn" href="historia.html">
+              Ver linha do tempo
+
+              <svg
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -340,13 +450,13 @@
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-arrow-right"
                 aria-hidden="true"
               >
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path></svg
-            ></a>
+                <use href="#icone-seta"></use>
+              </svg>
+            </a>
           </div>
+
           <div
             class="seal"
             role="img"
@@ -354,13 +464,18 @@
           ></div>
         </div>
       </section>
+
+      <!-- EXPERIÊNCIA E DIFERENCIAIS -->
       <section class="wrap split">
         <div>
           <small>Experiência</small>
+
           <h2>Por que escolher a Zequinha Refrigeração?</h2>
-          <a class="btn" href="experiencia.html"
-            >Nossos diferenciais<svg
-              xmlns="http://www.w3.org/2000/svg"
+
+          <a class="btn" href="experiencia.html">
+            Nossos diferenciais
+
+            <svg
               width="18"
               height="18"
               viewBox="0 0 24 24"
@@ -369,28 +484,37 @@
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="lucide lucide-arrow-right"
               aria-hidden="true"
             >
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path></svg
-          ></a>
+              <use href="#icone-seta"></use>
+            </svg>
+          </a>
         </div>
+
         <div data-principios=""></div>
       </section>
+
+      <!-- UNIVERSO ZEQUINHA -->
+      <!-- Mantém Fachada, Ambiente interno, Estoque e Equipe -->
+
       <section class="wrap">
         <small>Universo Zequinha</small>
-        <h2>Nossa marca e estrutura</h2>
+
         <div class="gallery"></div>
+
         <div class="slots"></div>
       </section>
+
+      <!-- CHAMADA PARA CONTATO -->
       <section class="pale">
         <div class="wrap split">
           <h2>Precisa de uma peça ou de manutenção?</h2>
+
           <div class="actions">
-            <a class="btn" href="contato.html"
-              >Fale conosco<svg
-                xmlns="http://www.w3.org/2000/svg"
+            <a class="btn" href="contato.html">
+              Fale conosco
+
+              <svg
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
@@ -399,78 +523,88 @@
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-arrow-right"
                 aria-hidden="true"
               >
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path></svg></a
-            ><a
+                <use href="#icone-seta"></use>
+              </svg>
+            </a>
+
+            <a
               class="btn whats"
               aria-label="WhatsApp pendente de cadastro. Ver contatos"
               title="WhatsApp pendente de cadastro. Ver contatos"
               href="contato.html#canais"
               data-whatsapp=""
-              ><svg
+            >
+              <svg
                 aria-hidden="true"
                 width="23"
                 height="23"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
-                <path
-                  fill-rule="evenodd"
-                  d="M1 23l1.6-5.7A10.9 10.9 0 1 1 7 21.5zm6.3-3.5a9 9 0 1 0-2.7-2.6l-1 3.5zM8 6.8q1-.4 1.4.5l1 2.3q.2.4-.9 1.7 1.1 2.2 3.8 3.3l1.2-1.4q.3-.3 2.9 1 .6.3.1 1.7-1.2 2.2-4.6.9-4-1.5-6-5.5Q5.5 8.6 8 6.8"
-                ></path></svg
-              >WhatsApp</a
-            >
+                <use href="#icone-whatsapp"></use>
+              </svg>
+              WhatsApp
+            </a>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- RODAPÉ -->
     <footer class="dark">
       <div class="wrap">
         <div class="foot">
           <div>
-            <a class="logo" href="index.html"
-              ><img
+            <a class="logo" href="index.html">
+              <img
                 alt="Zequinha Refrigeração"
                 loading="lazy"
                 width="196"
                 height="36"
                 src="imagens/marca/logo.svg"
-            /></a>
+              />
+            </a>
+
             <p>Refrigeração para transportes pesados e cargas.</p>
           </div>
+
           <div>
-            <a href="index.html">Início</a><a href="estoque.html">Estoque</a
-            ><a href="historia.html">Nossa História</a
-            ><a href="sobre.html">Sobre Nós</a
-            ><a href="experiencia.html">Experiência</a
-            ><a href="contato.html">Contato</a>
+            <a href="index.html">Início</a>
+            <a href="estoque.html">Estoque</a>
+            <a href="historia.html">Nossa História</a>
+            <a href="sobre.html">Sobre Nós</a>
+            <a href="experiencia.html">Experiência</a>
+            <a href="contato.html">Contato</a>
           </div>
+
           <dl data-lista="contatos"></dl>
         </div>
+
         <hr />
+
         © Zequinha Refrigeração. Todos os direitos reservados.
       </div>
     </footer>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
     <a
       class="float"
       aria-label="WhatsApp pendente de cadastro. Ver contatos"
       title="WhatsApp pendente de cadastro. Ver contatos"
       href="contato.html#canais"
       data-whatsapp=""
-      ><svg
+    >
+      <svg
         aria-hidden="true"
         width="23"
         height="23"
         viewBox="0 0 24 24"
         fill="currentColor"
       >
-        <path
-          fill-rule="evenodd"
-          d="M1 23l1.6-5.7A10.9 10.9 0 1 1 7 21.5zm6.3-3.5a9 9 0 1 0-2.7-2.6l-1 3.5zM8 6.8q1-.4 1.4.5l1 2.3q.2.4-.9 1.7 1.1 2.2 3.8 3.3l1.2-1.4q.3-.3 2.9 1 .6.3.1 1.7-1.2 2.2-4.6.9-4-1.5-6-5.5Q5.5 8.6 8 6.8"
-        ></path></svg
-    ></a>
+        <use href="#icone-whatsapp"></use>
+      </svg>
+    </a>
   </body>
 </html>

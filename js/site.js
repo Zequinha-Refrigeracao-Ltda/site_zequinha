@@ -176,7 +176,7 @@ if (
   "IntersectionObserver" in window
 ) {
   const total = Number(anos.textContent);
-  const duracao = 1500;
+  const duracao = 1000;
 
   const observer = new IntersectionObserver(([entrada]) => {
     if (entrada.isIntersecting) {

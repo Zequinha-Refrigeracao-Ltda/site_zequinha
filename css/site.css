@@ -1,0 +1,749 @@
+@font-face {
+  font-family: Poppins;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fontes/poppins-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Poppins;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fontes/poppins-latin-500-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Poppins;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fontes/poppins-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Poppins;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fontes/poppins-latin-700-normal.woff2) format("woff2");
+}
+:root {
+  --navy: #222559;
+  --deep: #161a44;
+  --green: #1bbf54;
+  --ice: #40e3f4;
+  --mist: #edf4ed;
+  --rule: #22255926;
+  --space: clamp(54px, 7vw, 112px);
+  --radius: 8px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+  font:
+    400 16px/1.65 Poppins,
+    sans-serif;
+  color: var(--deep);
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button,
+svg {
+  vertical-align: middle;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(86%, 1280px);
+  margin: auto;
+}
+.skip {
+  position: fixed;
+  top: -90px;
+  background: white;
+  padding: 12px;
+  z-index: 10;
+}
+.skip:focus {
+  top: 0;
+}
+.dark,
+header {
+  background: var(--deep);
+  color: white;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid #ffffff20;
+}
+.bar,
+nav,
+.btn,
+.actions,
+.strip,
+.strip div,
+.controls,
+.gallery span,
+small {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.strip,
+.controls,
+.gallery span {
+  justify-content: space-between;
+}
+.bar {
+  height: 84px;
+}
+nav {
+  gap: clamp(18px, 2.2vw, 40px);
+  font-size: 14px;
+  font-weight: 500;
+}
+nav a {
+  position: relative;
+}
+nav a:hover,
+nav a[aria-current],
+footer a:hover {
+  color: var(--ice);
+}
+nav a[aria-current]:after {
+  content: "";
+  height: 2px;
+  background: var(--ice);
+  position: absolute;
+  inset: auto 0 -10px;
+}
+.menu {
+  display: none;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  gap: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 15px 23px;
+  background: var(--navy);
+  color: white;
+}
+.dark .btn {
+  background: var(--ice);
+  color: var(--deep);
+}
+.btn.whats,
+.float {
+  background: var(--green);
+  color: #091537;
+}
+.bar .btn {
+  padding: 11px 20px;
+  gap: 9px;
+}
+.btn:hover,
+.float:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.09);
+}
+.dark .outline {
+  background: #161a4438;
+  color: white;
+  border: 1px solid #ffffffb0;
+}
+.outline:hover {
+  background: var(--deep);
+}
+.actions {
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.float,
+.down,
+.controls button,
+.close {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+}
+.float {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 5px 20px #12163b33;
+  z-index: 3;
+}
+.float svg {
+  width: 31px;
+  height: 31px;
+}
+section {
+  padding: var(--space) 0;
+}
+.hero {
+  position: relative;
+  background:
+    linear-gradient(
+      90deg,
+      #101536f7 0%,
+      #12173ada 23%,
+      #13193888 44%,
+      transparent 65%
+    ),
+    linear-gradient(0deg, #101536a6, transparent 30%),
+    url(../imagens/empresa/estrada.webp) center 55% / cover;
+  padding: 0;
+}
+.hero .wrap {
+  min-height: clamp(610px, 48vw, 830px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 0 94px;
+}
+.hero small {
+  gap: 12px;
+}
+.hero small:before {
+  display: none;
+}
+small {
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+small:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--green);
+}
+.dark small,
+em {
+  color: var(--ice);
+  font-style: normal;
+}
+h1,
+h2,
+h3 {
+  margin: 16px 0;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(40px, 5vw, 80px);
+}
+.hero h1 {
+  font-size: clamp(54px, 5.05vw, 86px);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  margin: 23px 0 0;
+}
+.hero p {
+  font-size: clamp(16px, 1.27vw, 21px);
+  max-width: 26em;
+  margin: 22px 0 30px;
+  line-height: 1.6;
+}
+.down,
+.credit {
+  position: absolute;
+  bottom: 25px;
+}
+.down {
+  border: 1px solid #ffffff80;
+  width: 36px;
+  height: 36px;
+}
+.credit {
+  right: 8%;
+  font-size: 11px;
+  text-shadow: 0 1px 4px black;
+}
+.strip {
+  padding: 40px 0;
+  font-weight: 600;
+}
+.strip div {
+  gap: 16px;
+  justify-content: center;
+  flex: 1;
+}
+.strip div + div {
+  border-left: 1px solid var(--rule);
+}
+.strip svg {
+  width: 36px;
+  height: 36px;
+  color: #087636;
+  stroke-width: 1.6;
+  flex: none;
+}
+h2 {
+  font-size: clamp(32px, 3.2vw, 52px);
+}
+h3 {
+  font-size: 23px;
+}
+p {
+  max-width: 62ch;
+  margin: 16px 0 24px;
+}
+.pale {
+  background: var(--mist);
+}
+.split,
+.foot,
+.grid,
+.gallery,
+.slots,
+.filters {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.split {
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.years {
+  text-align: center;
+}
+.years b {
+  display: block;
+  font-size: clamp(62px, 7vw, 105px);
+  letter-spacing: -0.06em;
+  line-height: 1.35;
+}
+.seal {
+  margin: auto;
+  background: url(../imagens/marca/19.webp) center/cover;
+  width: min(300px, 85%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+article {
+  display: flex;
+  gap: 30px;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+article small {
+  align-self: flex-start;
+}
+article h3 {
+  margin: 0;
+}
+.gallery,
+.grid,
+.filters {
+  margin: 32px 0;
+}
+.gallery img,
+.grid img,
+.placeholder,
+.slots div {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.gallery button:hover {
+  transform: translateY(-4px);
+}
+.gallery span {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.slots,
+.filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.slots div,
+.placeholder {
+  background: var(--mist);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-direction: column;
+  font-size: 14px;
+}
+.filters > * {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #656780;
+  border-radius: var(--radius);
+}
+.grid small {
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.grid small:before {
+  display: none;
+}
+.details {
+  display: block;
+  text-decoration: underline;
+  margin-bottom: 16px;
+}
+.grid .btn {
+  font-size: 13px;
+  padding: 12px;
+}
+.timeline {
+  border-left: 3px solid var(--green);
+  padding-left: 25px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 21px;
+}
+details img {
+  object-fit: contain;
+}
+dialog {
+  border: none;
+  border-radius: 12px;
+  color: inherit;
+  padding: 32px;
+  width: min(92%, 850px);
+}
+dialog::backdrop {
+  background: #101536cf;
+}
+.close {
+  margin-left: auto;
+}
+.large {
+  max-height: 60vh;
+  object-fit: contain;
+  margin: auto;
+}
+.controls {
+  margin-top: 12px;
+}
+.controls button,
+.close {
+  background: var(--mist);
+  flex: none;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+footer {
+  font-size: 14px;
+  padding: 65px 0 85px;
+}
+.foot > div:nth-child(2) {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  justify-content: center;
+}
+dl {
+  margin: 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+dd a {
+  text-decoration: underline;
+}
+footer dl div {
+  padding: 4px 0;
+}
+hr {
+  margin: 36px 0;
+  border: 0;
+  border-top: 1px solid #ffffff40;
+}
+@keyframes appear {
+  from {
+    opacity: 0.1;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+main,
+dialog[open] {
+  animation: appear 0.35s ease-out;
+}
+@supports (animation-timeline: view()) {
+  section:not(:first-child),
+  details {
+    animation: appear linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 22%;
+  }
+}
+@media (max-width: 1100px) {
+  .wrap {
+    width: 90%;
+  }
+  .menu {
+    display: block;
+    order: 3;
+    margin-left: 18px;
+  }
+  .bar .btn {
+    margin-left: auto;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--deep);
+    padding: 24px 5% 40px;
+    justify-items: start;
+    gap: 24px;
+  }
+  .strip {
+    font-size: 14px;
+  }
+  .strip div {
+    gap: 8px;
+  }
+  .strip svg {
+    width: 28px;
+  }
+  .filters,
+  .slots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot {
+    grid-template-columns: 1fr 0.7fr 1.4fr;
+  }
+  .hero {
+    background-position:
+      center,
+      center,
+      55% center;
+  }
+}
+@media (max-width: 800px) {
+  .split,
+  .foot {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .grid,
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot > div:nth-child(2) {
+    justify-content: start;
+  }
+  .strip div {
+    flex-direction: column;
+    text-align: center;
+  }
+  .strip {
+    padding: 24px 0;
+  }
+  .hero {
+    background-image:
+      linear-gradient(90deg, #101536ed, #10153677 60%, transparent),
+      url(../imagens/empresa/estrada.webp);
+    background-position:
+      center,
+      58% center;
+  }
+  .hero p {
+    max-width: 340px;
+  }
+  .float {
+    width: 48px;
+    height: 48px;
+    right: 10px;
+    bottom: 14px;
+  }
+  .bar {
+    height: 70px;
+  }
+}
+@media (max-width: 620px) {
+  .logo img {
+    width: 142px;
+  }
+  .bar .btn {
+    font-size: 12px;
+    gap: 5px;
+    padding: 9px;
+  }
+  .bar svg {
+    width: 19px;
+  }
+  .menu {
+    margin-left: 12px;
+  }
+  .hero {
+    background:
+      linear-gradient(var(--deep) 49%, transparent 74%),
+      url(../imagens/empresa/estrada.webp) 76% bottom/auto 49% no-repeat,
+      var(--deep);
+  }
+  .hero .wrap {
+    padding: 46px 0 64vw;
+    min-height: 660px;
+  }
+  .hero h1 {
+    font-size: 9.9vw;
+    margin-top: 18px;
+  }
+  .hero p {
+    font-size: 15px;
+    margin: 18px 0 24px;
+  }
+  .hero .actions {
+    gap: 9px;
+  }
+  .hero .btn {
+    font-size: 12px;
+    padding: 13px 11px;
+    gap: 6px;
+  }
+  .hero .outline svg {
+    display: none;
+  }
+  .down {
+    display: none;
+  }
+  .credit {
+    bottom: 10px;
+    right: 72px;
+  }
+  .strip {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .strip div {
+    padding: 0 6px;
+  }
+  .grid,
+  .gallery,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  .filters,
+  .slots {
+    gap: 12px;
+  }
+  .slots div {
+    font-size: 11px;
+    text-align: center;
+  }
+  .grid .btn {
+    margin-bottom: 18px;
+  }
+  small {
+    font-size: 10px;
+  }
+  .foot {
+    gap: 24px;
+  }
+  dialog {
+    padding: 16px;
+  }
+  .banner h1 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .bar .btn {
+    font-size: 0;
+    gap: 0;
+  }
+  .hero .btn {
+    font-size: 11px;
+    padding: 12px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.close,
+.controls button {
+  font-size: 26px;
+}
+.grid img {
+  object-fit: contain;
+}
+.timeline details + details {
+  margin-top: 24px;
+}
+.gallery img {
+  aspect-ratio: 16/9;
+}
+.menu[aria-expanded="true"] svg {
+  display: none;
+}
+.menu[aria-expanded="true"]::before {
+  content: "×";
+  font-size: 25px;
+}

@@ -15,7 +15,7 @@ export default function Home() {
             Zequinha Refrigeração
           </small>
           <h1>
-            Resfriando seu
+            Refrigerando seu
             <br />
             trajeto,{" "}
             <em>

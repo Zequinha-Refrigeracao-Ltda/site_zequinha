@@ -4,9 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>
-      Refrigeração para transportes pesados e cargas | Zequinha Refrigeração
-    </title>
+    <title>Zequinha Refrigeração LTDA</title>
 
     <meta
       name="description"
@@ -53,23 +51,6 @@
     <!-- Informações da empresa -->
     <script src="dados/empresa.js"></script>
 
-    <!-- Remove apenas o outdoor, o boné e a camiseta -->
-    <script>
-      {
-        const excluir = new Set([
-          "imagens/marca/14.webp",
-          "imagens/marca/15.webp",
-          "imagens/marca/16.webp"
-        ]);
-
-        for (let i = gallery.length - 1; i >= 0; i--) {
-          if (excluir.has(gallery[i][1])) {
-            gallery.splice(i, 1);
-          }
-        }
-      }
-    </script>
-
     <style>
       .gallery:empty {
         display: none;
@@ -79,6 +60,9 @@
     <script src="dados/produtos.js" defer></script>
     <script src="js/site.js" defer></script>
     <script src="js/catalogo.js" defer></script>
+    <link rel="stylesheet" href="css/privacidade.css" />
+    <script src="dados/privacidade.js" defer></script>
+    <script src="js/privacidade.js" defer></script>
   </head>
 
   <body>
@@ -172,7 +156,10 @@
     <main id="main">
 
       <!-- SEÇÃO PRINCIPAL -->
-      <section class="hero dark">
+      <section class="hero dark" aria-label="Zequinha Refrigeração">
+        <div class="acervo">
+          <img src="imagens/empresa/estrada.webp" alt="Vista aérea da sede da Zequinha Refrigeração" fetchpriority="high">
+        </div>
         <div class="wrap">
           <small>
             <svg
@@ -274,9 +261,35 @@
             </svg>
           </a>
 
-          <span class="credit">Imagem ilustrativa</span>
         </div>
       </section>
+      <script>
+        (() => {
+          const hero = document.querySelector(".hero");
+          const foto = hero.querySelector(".acervo");
+          const movimento = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+          function repouso() {
+            foto.classList.remove("em-foco");
+            foto.style.removeProperty("--dx");
+            foto.style.removeProperty("--dy");
+          }
+          hero.addEventListener("pointermove", e => {
+            if (!movimento.matches || e.pointerType !== "mouse") return;
+            const area = foto.getBoundingClientRect();
+            const x = (e.clientX - area.left) / area.width;
+            const y = (e.clientY - area.top) / area.height;
+            if (y < 0 || y > 1) return repouso();
+            foto.style.setProperty("--dx", (0.5 - x) * 3.6 + "%");
+            foto.style.setProperty("--dy", (0.5 - y) * 3.6 + "%");
+            foto.style.setProperty("--x", x * 100 + "%");
+            foto.style.setProperty("--y", y * 100 + "%");
+            foto.classList.add("em-foco");
+          });
+          hero.addEventListener("pointerleave", repouso);
+          window.addEventListener("blur", repouso);
+          movimento.addEventListener("change", repouso);
+        })();
+      </script>
 
       <!-- SERVIÇOS -->
       <div class="strip wrap">
@@ -491,7 +504,7 @@
           </a>
         </div>
 
-        <div data-principios=""></div>
+        <div data-principios="resumo"></div>
       </section>
 
       <!-- UNIVERSO ZEQUINHA -->
@@ -506,6 +519,18 @@
       </section>
 
       <!-- CHAMADA PARA CONTATO -->
+      <section id="localizacao" class="wrap split local-zq">
+        <div>
+          <small>Localização</small>
+          <h2>Como chegar</h2>
+          <address></address>
+          <a class="btn" data-rota target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps ↗</a>
+        </div>
+        <div class="mapa-zq">
+          <button type="button" class="btn">Ver prévia do Google Maps</button>
+          <p>Ao abrir a prévia, você permite que o Google receba seu IP e dados do navegador e possa usar cookies.</p>
+        </div>
+      </section>
       <section class="pale">
         <div class="wrap split">
           <h2>Precisa de uma peça ou de manutenção?</h2>
@@ -583,8 +608,13 @@
         </div>
 
         <hr />
+        <div class="links-legais">
+          <a href="privacidade.html">Política de privacidade</a>
+          <a href="privacidade.html#termos">Termos de uso</a>
+          <button type="button" data-preferencias hidden>Gerenciar cookies</button>
+        </div>
 
-        © Zequinha Refrigeração. Todos os direitos reservados.
+        © Zequinha Refrigeração LTDA. Todos os direitos reservados.
       </div>
     </footer>
 

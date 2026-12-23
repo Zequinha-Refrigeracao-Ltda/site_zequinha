@@ -13,7 +13,9 @@ function acao(p) {
   if (!/^https:\/\//i.test(p.url))
     return whatsapp([p.nome, p.modelo].filter(Boolean).join(" "));
   const link = criar("a", "Ver no Mercado Livre ↗", "btn");
+  link.prepend(logoMercadoLivre());
   link.href = p.url;
+  link.dataset.anuncio = "mercado-livre";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   return link;

@@ -33,6 +33,9 @@
     />
     <script src="dados/empresa.js" defer></script>
     <script src="js/site.js" defer></script>
+    <link rel="stylesheet" href="css/privacidade.css" />
+    <script src="dados/privacidade.js" defer></script>
+    <script src="js/privacidade.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -103,11 +106,10 @@
           </p>
         </div>
       </section>
-      <section class="wrap split">
-        <div class="years">
-          <h1>Desde 1994 promovendo</h1>
-        </div>
-        <div data-principios=""></div>
+      <section class="wrap cultura">
+        <small>Desde 1994</small>
+        <h2>Nossos princípios no dia a dia</h2>
+        <div class="lista-valores" data-principios="pratica"></div>
       </section>
       <section class="dark">
         <div class="wrap split">
@@ -196,7 +198,12 @@
           <dl data-lista="contatos"></dl>
         </div>
         <hr />
-        © Zequinha Refrigeração. Todos os direitos reservados.
+        <div class="links-legais">
+          <a href="privacidade.html">Política de privacidade</a>
+          <a href="privacidade.html#termos">Termos de uso</a>
+          <button type="button" data-preferencias hidden>Gerenciar cookies</button>
+        </div>
+        © Zequinha Refrigeração LTDA. Todos os direitos reservados.
       </div>
     </footer>
     <a

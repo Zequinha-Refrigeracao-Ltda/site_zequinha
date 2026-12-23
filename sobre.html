@@ -6,19 +6,19 @@
     <title>Sobre Nós | Zequinha Refrigeração</title>
     <meta
       name="description"
-      content="Conheça a equipe e os princípios que orientam o atendimento a caminhoneiros, agricultores e transportadoras."
+      content="Conheça nossa missão, nossa visão para 2030 e os princípios que orientam o trabalho da Zequinha Refrigeração."
     />
     <meta property="og:title" content="Sobre Nós | Zequinha Refrigeração" />
     <meta
       property="og:description"
-      content="Conheça a equipe e os princípios que orientam o atendimento a caminhoneiros, agricultores e transportadoras."
+      content="Conheça nossa missão, nossa visão para 2030 e os princípios que orientam o trabalho da Zequinha Refrigeração."
     />
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sobre Nós | Zequinha Refrigeração" />
     <meta
       name="twitter:description"
-      content="Conheça a equipe e os princípios que orientam o atendimento a caminhoneiros, agricultores e transportadoras."
+      content="Conheça nossa missão, nossa visão para 2030 e os princípios que orientam o trabalho da Zequinha Refrigeração."
     />
     <meta
       name="twitter:image"
@@ -33,6 +33,9 @@
     />
     <script src="dados/empresa.js" defer></script>
     <script src="js/site.js" defer></script>
+    <link rel="stylesheet" href="css/privacidade.css" />
+    <script src="dados/privacidade.js" defer></script>
+    <script src="js/privacidade.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -98,33 +101,47 @@
           <small>Zequinha Refrigeração</small>
           <h1>Sobre Nós</h1>
           <p>
-            Conheça a equipe e os princípios que orientam o atendimento a
-            caminhoneiros, agricultores e transportadoras.
+            Conheça nossa missão, nossa visão para 2030 e os princípios que orientam o trabalho da Zequinha Refrigeração.
           </p>
         </div>
       </section>
-      <section class="wrap split">
+      <section class="wrap split institucional">
         <div>
           <small>Quem somos</small>
           <h2>Da cabine à carga</h2>
-          <p data-intro="">
-            A Zequinha Refrigeração trabalha com instalação e manutenção de
-            ar-condicionado em caminhões, vans e ônibus e com refrigeração de
-            cargas.
-          </p>
-          <p>
-            Nosso propósito é ajudar quem transporta pessoas e mercadorias a
-            manter a temperatura adequada ao longo da viagem. Uma conversa
-            simples, amigável e transparente faz parte desse cuidado.
-          </p>
+          <p data-intro></p>
+          <a href="historia.html" class="btn">Conheça nossa história</a>
         </div>
-        <dl data-lista="identidade"></dl>
+        <div class="direcao">
+          <h2>Missão</h2>
+          <p data-identidade="Missão"></p>
+          <h2>Visão</h2>
+          <p data-identidade="Visão"></p>
+        </div>
       </section>
-      <section class="wrap">
-        <small>Universo Zequinha</small>
-        <h2>Nossa marca e estrutura</h2>
-        <div class="gallery"></div>
-        <div class="slots"></div>
+      <section class="dark proposito">
+        <div class="wrap">
+          <small>Nosso propósito</small>
+          <h2 data-identidade="Propósito"></h2>
+        </div>
+      </section>
+      <section class="wrap cultura">
+        <small>Cultura da empresa</small>
+        <h2>Valores e princípios</h2>
+        <div class="lista-valores" data-principios="completo"></div>
+        <a href="experiencia.html" class="btn">Veja os princípios na prática</a>
+      </section>
+      <section id="localizacao" class="wrap split local-zq">
+        <div>
+          <small>Localização</small>
+          <h2>Como chegar</h2>
+          <address></address>
+          <a class="btn" data-rota target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps ↗</a>
+        </div>
+        <div class="mapa-zq">
+          <button type="button" class="btn">Ver prévia do Google Maps</button>
+          <p>Ao abrir a prévia, você permite que o Google receba seu IP e dados do navegador e possa usar cookies.</p>
+        </div>
       </section>
       <section class="pale">
         <div class="wrap split">
@@ -193,7 +210,12 @@
           <dl data-lista="contatos"></dl>
         </div>
         <hr />
-        © Zequinha Refrigeração. Todos os direitos reservados.
+        <div class="links-legais">
+          <a href="privacidade.html">Política de privacidade</a>
+          <a href="privacidade.html#termos">Termos de uso</a>
+          <button type="button" data-preferencias hidden>Gerenciar cookies</button>
+        </div>
+        © Zequinha Refrigeração LTDA. Todos os direitos reservados.
       </div>
     </footer>
     <a

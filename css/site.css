@@ -214,18 +214,60 @@ section {
   padding: var(--space) 0;
 }
 .hero {
-  position: relative;
-  background:
-    linear-gradient(
-      90deg,
-      #101536f7 0%,
-      #12173ada 23%,
-      #13193888 44%,
-      transparent 65%
-    ),
-    linear-gradient(0deg, #101536a6, transparent 30%),
-    url(../imagens/empresa/estrada.webp) center 55% / cover;
-  padding: 0;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:0;
+  background:var(--deep);
+}
+.acervo,.acervo img,.acervo::after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.acervo {z-index:-1}
+.acervo img {
+  object-fit:cover;
+  object-position:70% 33%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes chegada {
+    from {scale:1.055}
+    to {scale:1}
+  }
+  .acervo img {
+    animation:chegada 2.8s ease-out;
+    transition:transform 1s cubic-bezier(.2,.65,.25,1),filter .8s;
+  }
+  .acervo.em-foco img {
+    transform:translate(var(--dx,0%),var(--dy,0%)) scale(1.055);
+    filter:saturate(1.09) brightness(1.05);
+    transition-duration:.65s;
+  }
+  .acervo::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:radial-gradient(circle 300px at var(--x,70%) var(--y,50%),#84edf521,transparent);
+    opacity:0;
+    transition:opacity .6s;
+  }
+  .acervo.em-foco::before {opacity:1}
+}
+.acervo::after {
+  z-index:2;
+  content:"";
+  background:linear-gradient(90deg,#101538fa 0%,#11163bea 25%,#12163bbd 41%,#12163b22 72%),
+             linear-gradient(0deg,#0b102ff2,transparent 30%);
+}
+@media(max-width:950px){
+  .acervo::after {background:linear-gradient(90deg,#101538fa,#101538bd 55%,#10153833),linear-gradient(0deg,#101538,transparent 32%)}
+}
+@media(max-width:620px){
+  .acervo {top:auto;height:66vw}
+  .acervo::after {background:linear-gradient(var(--deep),transparent 29%,transparent 57%,#101538fa)}
 }
 .hero .wrap {
   min-height: clamp(610px, 48vw, 830px);
@@ -283,8 +325,7 @@ h1 {
   margin: 22px 0 30px;
   line-height: 1.6;
 }
-.down,
-.credit {
+.down {
   position: absolute;
   bottom: 25px;
 }
@@ -293,11 +334,7 @@ h1 {
   width: 36px;
   height: 36px;
 }
-.credit {
-  right: 8%;
-  font-size: 11px;
-  text-shadow: 0 1px 4px black;
-}
+
 .strip {
   padding: 40px 0;
   font-weight: 600;
@@ -474,7 +511,33 @@ body:has(dialog[open]) {
 }
 footer {
   font-size: 14px;
-  padding: 65px 0 85px;
+  padding: 65px 0 22px;
+}
+footer .wrap {
+  font-size: 12px;
+  color: #c4c7df;
+  text-wrap: pretty;
+}
+footer .foot {
+  font-size: 14px;
+  color: white;
+  text-wrap: wrap;
+}
+footer .links-legais {
+  gap: 3px 20px;
+  margin-bottom: 5px;
+}
+footer .links-legais > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+@media (max-width: 800px) {
+  footer .wrap {padding-right: 54px}
+  footer .foot {width: calc(100% + 54px)}
+  footer .links-legais {gap: 2px 14px}
+  footer .links-legais > * {min-height: 32px}
+  footer hr {margin-right: -54px}
 }
 .foot > div:nth-child(2) {
   display: grid;
@@ -507,7 +570,7 @@ footer dl div {
   padding: 4px 0;
 }
 hr {
-  margin: 36px 0;
+  margin: 24px 0 12px;
   border: 0;
   border-top: 1px solid #ffffff40;
 }
@@ -575,12 +638,7 @@ dialog[open] {
   .foot {
     grid-template-columns: 1fr 0.7fr 1.4fr;
   }
-  .hero {
-    background-position:
-      center,
-      center,
-      55% center;
-  }
+
 }
 @media (max-width: 800px) {
   .split,
@@ -602,14 +660,7 @@ dialog[open] {
   .strip {
     padding: 24px 0;
   }
-  .hero {
-    background-image:
-      linear-gradient(90deg, #101536ed, #10153677 60%, transparent),
-      url(../imagens/empresa/estrada.webp);
-    background-position:
-      center,
-      58% center;
-  }
+
   .hero p {
     max-width: 340px;
   }
@@ -638,14 +689,9 @@ dialog[open] {
   .menu {
     margin-left: 12px;
   }
-  .hero {
-    background:
-      linear-gradient(var(--deep) 49%, transparent 74%),
-      url(../imagens/empresa/estrada.webp) 76% bottom/auto 49% no-repeat,
-      var(--deep);
-  }
+
   .hero .wrap {
-    padding: 46px 0 64vw;
+    padding: 46px 0 calc(66vw + 12px);
     min-height: 660px;
   }
   .hero h1 {
@@ -670,10 +716,7 @@ dialog[open] {
   .down {
     display: none;
   }
-  .credit {
-    bottom: 10px;
-    right: 72px;
-  }
+
   .strip {
     font-size: 11px;
     line-height: 1.4;
@@ -747,3 +790,74 @@ dialog[open] {
   content: "×";
   font-size: 25px;
 }
+
+/* Identidade e cultura */
+.direcao {border-left:3px solid var(--green);padding-left:clamp(22px,3vw,48px)}
+.direcao h2 {font-size:clamp(26px,2.3vw,36px);margin:0}
+.direcao p:last-child {margin-bottom:0}
+.proposito {padding:clamp(38px,5vw,74px) 0}
+.proposito h2 {font-size:clamp(25px,2.65vw,43px);margin:20px 0 0;line-height:1.32}
+.lista-valores {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 6%;margin:42px 0 0}
+.lista-valores article {gap:20px}
+.lista-valores article small::before {width:18px}
+.cultura .btn {margin-top:24px}
+@media(max-width:760px){
+  .lista-valores {grid-template-columns:1fr;gap:10px;margin-top:28px}
+  .lista-valores article {gap:12px}
+  .lista-valores article small::before {display:none}
+  .lista-valores article small {padding-top:4px}
+}
+.proposito h2 span {font-size: .85em}
+.proposito h2 strong {color: var(--green); font: inherit}
+
+.local-zq {align-items:center}
+.local-zq address {font-style:normal;max-width:34ch;margin:16px 0 24px}
+.mapa-zq {
+  position:relative;display:grid;place-content:center;justify-items:center;
+  height:clamp(260px,25vw,360px);border-radius:12px;overflow:hidden;
+  background:linear-gradient(#151a4288,#151a42dd),url(../imagens/empresa/estrada.webp) center/cover;
+  text-align:center;color:white;padding:16px;
+}
+.mapa-zq p {font-size:13px;max-width:38ch;margin:12px 0 0;color:white}
+.local-zq .btn {white-space:normal;text-align:center;padding-inline:16px}
+.mapa-zq button.btn {background:white;color:#151a42;cursor:pointer}
+.mapa-zq iframe,.mapa-zq a {position:absolute;inset:0;width:100%;height:100%;border:none}
+.mapa-zq a {display:flex;align-items:flex-start;justify-content:flex-end;padding:12px;box-sizing:border-box;color:white;font-size:14px;font-weight:600;text-shadow:0 0 4px black;background:linear-gradient(215deg,#151a42 0%,transparent 28%);outline-offset:-4px}
+@media(max-width:760px){.local-zq {grid-template-columns:1fr}}
+.nota-google {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin:0 0 22px}
+.nota-google strong {font-size:20px}
+.nota-google span {font:19px Arial;background:linear-gradient(90deg,#e39a00 94%,#ddd 94%);background-clip:text;color:transparent}
+
+/* Contatos */
+dl[data-lista="contatos"] {min-width:0;--icone:#087739;--fundo:#e6f7ed;--linha:#dce4e6}
+main dl[data-lista="contatos"] {padding:4px clamp(16px,2vw,30px);border:1px solid var(--linha);border-radius:18px;background:white;box-shadow:0 12px 34px #171b4409}
+footer dl[data-lista="contatos"] {--icone:#53e790;--fundo:#21ce6821;--linha:#ffffff26}
+dl[data-lista="contatos"] > div {
+  position:relative;display:block;padding:16px 0 16px 50px;border-bottom:1px solid var(--linha)
+}
+footer dl[data-lista="contatos"] > div {padding-block:11px}
+dl[data-lista="contatos"] > div:last-child {border:0}
+dl[data-lista="contatos"] dt {font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+dl[data-lista="contatos"] dt svg {position:absolute;left:0;width:36px;height:36px;padding:8px;box-sizing:border-box;color:var(--icone);background:var(--fundo);border-radius:11px}
+dl[data-lista="contatos"] dd {text-align:left;font-size:14px;line-height:1.6;white-space:pre-line;text-wrap:pretty}
+dl[data-lista="contatos"] a {text-decoration:none}
+dl[data-lista="contatos"] a:hover {text-decoration:underline;text-underline-offset:4px}
+#sem-numero {display:none}
+dl[data-lista="contatos"] > div.pendente {
+  display:flex;align-items:center;gap:6px;min-height:60px
+}
+dl[data-lista="contatos"] .pendente dt {margin:0}
+dl[data-lista="contatos"] .pendente svg {top:50%;transform:translateY(-50%)}
+dl[data-lista="contatos"] .pendente dd {font-size:12px;white-space:nowrap;opacity:.8}
+@media(max-width:360px){
+  dl[data-lista="contatos"] .pendente dt {font-size:11px;letter-spacing:0}
+  dl[data-lista="contatos"] .pendente dd {font-size:11px}
+}
+
+a.nota-google {width:fit-content;max-width:100%;box-sizing:border-box;padding:12px 16px;gap:4px 10px;border:1px solid #dce4e6;border-radius:12px;color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+.nota-google b {flex-basis:100%;color:#087739;font-size:13px;font-weight:600}
+a.nota-google:is(:hover,:focus-visible) {background:#f1fbf4;border-color:var(--green)}
+@media(max-width:420px){a.nota-google {font-size:12px;gap:4px 6px;padding:10px}.nota-google span {font-size:16px}}
+dl[data-lista="contatos"] dt .logo-ml {position:absolute;left:0;width:36px;height:36px;padding:3px;box-sizing:border-box;background:var(--fundo);border-radius:11px}
+.pendente .logo-ml {top:50%;transform:translateY(-50%)}
+.btn[data-anuncio] .logo-ml {width:26px;height:26px;flex:none}

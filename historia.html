@@ -3,264 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
     <title>Nossa História | Zequinha Refrigeração</title>
-
     <meta
       name="description"
       content="Desde 1994, a Zequinha Refrigeração acompanha quem vive na estrada. Conheça a trajetória da oficina em sete fotografias."
     />
-
     <meta
       property="og:title"
       content="Nossa História | Zequinha Refrigeração"
     />
-
     <meta
       property="og:description"
       content="Desde 1994, a Zequinha Refrigeração acompanha quem vive na estrada. Conheça a trajetória da oficina em sete fotografias."
     />
-
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
-
     <meta
       name="twitter:title"
       content="Nossa História | Zequinha Refrigeração"
     />
-
     <meta
       name="twitter:description"
       content="Desde 1994, a Zequinha Refrigeração acompanha quem vive na estrada. Conheça a trajetória da oficina em sete fotografias."
     />
-
     <meta
       name="twitter:image"
       content="https://exemplo.invalid/imagens/empresa/estrada.webp"
     />
-
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="css/site.css" />
     <link rel="canonical" href="https://exemplo.invalid/historia.html" />
-
     <meta
       property="og:image"
       content="https://exemplo.invalid/imagens/empresa/estrada.webp"
     />
-
     <script src="dados/empresa.js" defer></script>
-
-    <!-- ESTILIZAÇÃO DA PÁGINA NOSSA HISTÓRIA -->
     <style>
-      .memoria-intro {
-        padding: clamp(44px, 5vw, 82px) 0;
-      }
-
-      .memoria-intro p {
-        max-width: 75ch;
-        font-size: clamp(16px, 1.3vw, 21px);
-        line-height: 1.75;
-      }
-
-      .memoria-intro p:last-child {
-        margin-bottom: 0;
-      }
-
-      /* Linha do tempo */
-
-      .memorias {
-        width: min(92%, 1500px);
-        margin: clamp(32px, 5vw, 86px) auto;
-        list-style: none;
-        padding: 0;
-        position: relative;
-      }
-
-      /* Linha vertical central */
-
-      .memorias::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        inset-block: 0;
-        width: 2px;
-        background: #1bbf5466;
-        transform: translateX(-50%);
-      }
-
-      /* Estrutura de cada acontecimento */
-
-      .memorias li {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        gap: 9%;
-        position: relative;
-        padding: clamp(28px, 3.5vw, 62px) 0;
-      }
-
-      /* Marcadores verdes da linha do tempo */
-
-      .memorias li::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: 14px;
-        height: 14px;
-        background: var(--green);
-        border: 6px solid white;
-        box-shadow: 0 0 0 1px var(--green);
-        border-radius: 50%;
-      }
-
-      /* Alternância automática das fotografias */
-
-      .memorias li:nth-child(even) a {
-        grid-row: 1;
-        grid-column: 1;
-      }
-
-      /* Textos */
-
-      .memorias li div {
-        max-width: 510px;
-        justify-self: center;
-        width: 100%;
-      }
-
-      .memorias h2 {
-        font-size: clamp(28px, 3vw, 48px);
-      }
-
-      .memorias p {
-        margin-bottom: 0;
-        line-height: 1.85;
-        font-size: clamp(16px, 1.2vw, 19px);
-      }
-
-      /* Fotografias */
-
-      .memorias a {
-        display: block;
-        cursor: zoom-in;
-        position: relative;
-        border-radius: 10px;
-        overflow: hidden;
-        background: var(--mist);
-      }
-
-      .memorias img {
-        width: 100%;
-        height: auto;
-        transition: transform 0.45s;
-      }
-
-      .memorias a:hover img {
-        transform: scale(1.025);
-      }
-
-      /* Botão de ampliação */
-
-      .memorias a::after {
-        content: "+";
-        position: absolute;
-        bottom: 14px;
-        right: 14px;
-        background: var(--deep);
-        color: white;
-        border-radius: 50%;
-        width: 36px;
-        line-height: 36px;
-        text-align: center;
-        font-size: 24px;
-      }
-
-      .memorias a.faltante {
-        padding: 24px;
-        pointer-events: none;
-      }
-
-      .memorias a.faltante::after {
-        display: none;
-      }
-
-      /* Visualização ampliada */
-
-      #ampliacao {
-        width: min(94%, 1350px);
-        padding: 14px;
-      }
-
-      #ampliacao img {
-        margin: auto;
-        max-height: 78vh;
-      }
-
-      #ampliacao p {
-        margin: 10px auto;
-        text-align: center;
-      }
-
-      /* Responsividade para celulares */
-
-      @media (max-width: 760px) {
-        .memorias {
-          padding-left: 30px;
-          width: 89%;
-        }
-
-        .memorias::before {
-          left: 0;
-        }
-
-        .memorias li {
-          display: flex;
-          flex-direction: column;
-          gap: 22px;
-          align-items: stretch;
-        }
-
-        .memorias li div {
-          max-width: none;
-        }
-
-        .memorias li::before {
-          top: 38px;
-          left: -30px;
-          width: 10px;
-          height: 10px;
-          border-width: 4px;
-        }
+      .memoria-intro {padding:clamp(44px,5vw,82px) 0}
+      .memoria-intro p {max-width:75ch;font-size:clamp(16px,1.3vw,21px);line-height:1.75}
+      .memoria-intro p:last-child {margin-bottom:0}
+      .memorias {width:min(92%,1500px);margin:clamp(32px,5vw,86px) auto;list-style:none;padding:0;position:relative}
+      .memorias::before {content:"";position:absolute;left:50%;inset-block:0;width:2px;background:#1bbf5466;transform:translateX(-50%)}
+      .memorias li {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%;position:relative;padding:clamp(28px,3.5vw,62px) 0}
+      .memorias li::before {content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;background:var(--green);border:6px solid white;box-shadow:0 0 0 1px var(--green);border-radius:50%}
+      .memorias li:nth-child(even) a {grid-row:1;grid-column:1}
+      .memorias li div {max-width:510px;justify-self:center;width:100%}
+      .memorias h2 {font-size:clamp(28px,3vw,48px)}
+      .memorias p {margin-bottom:0;line-height:1.85;font-size:clamp(16px,1.2vw,19px)}
+      .memorias a {display:block;cursor:zoom-in;position:relative;border-radius:10px;overflow:hidden;background:var(--mist)}
+      .memorias img {width:100%;height:auto;transition:transform .45s}
+      .memorias a:hover img {transform:scale(1.025)}
+      .memorias a::after {content:"+";position:absolute;bottom:14px;right:14px;background:var(--deep);color:white;border-radius:50%;width:36px;line-height:36px;text-align:center;font-size:24px}
+      .memorias a.faltante {padding:24px;pointer-events:none}
+      .memorias a.faltante::after {display:none}
+      #ampliacao {width:min(94%,1350px);padding:14px}
+      #ampliacao img {margin:auto;max-height:78vh}
+      #ampliacao p {margin:10px auto;text-align:center}
+      @media(max-width:760px){
+        .memorias {padding-left:30px;width:89%}
+        .memorias::before {left:0}
+        .memorias li {display:flex;flex-direction:column;gap:22px;align-items:stretch}
+        .memorias li div {max-width:none}
+        .memorias li::before {top:38px;left:-30px;width:10px;height:10px;border-width:4px}
       }
     </style>
-
     <script src="js/site.js" defer></script>
+    <link rel="stylesheet" href="css/privacidade.css" />
+    <script src="dados/privacidade.js" defer></script>
+    <script src="js/privacidade.js" defer></script>
   </head>
-
   <body>
     <a class="skip" href="#main">Ir ao conteúdo</a>
-
-    <!-- CABEÇALHO -->
-
     <header>
       <div class="wrap bar">
-        <a class="logo" href="index.html">
-          <img
+        <a class="logo" href="index.html"
+          ><img
             alt="Zequinha Refrigeração"
             loading="lazy"
             width="196"
             height="36"
-            src="imagens/marca/logo.svg"
-          />
-        </a>
-
-        <button
-          class="menu"
-          aria-expanded="false"
-          aria-label="Menu"
-        >
+            src="imagens/marca/logo.svg" /></a
+        ><button class="menu" aria-expanded="false" aria-label="Menu">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -279,26 +102,20 @@
             <path d="M4 19h16"></path>
           </svg>
         </button>
-
-        <nav>
-          <a href="index.html">Início</a>
-          <a href="estoque.html">Estoque</a>
-          <a aria-current="page" href="historia.html">
-            Nossa História
-          </a>
-          <a href="sobre.html">Sobre Nós</a>
-          <a href="experiencia.html">Experiência</a>
-          <a href="contato.html">Contato</a>
+        <nav class="">
+          <a href="index.html">Início</a><a href="estoque.html">Estoque</a
+          ><a aria-current="page" href="historia.html">Nossa História</a
+          ><a href="sobre.html">Sobre Nós</a
+          ><a href="experiencia.html">Experiência</a
+          ><a href="contato.html">Contato</a>
         </nav>
-
         <a
           class="btn whats"
           aria-label="WhatsApp pendente de cadastro. Ver contatos"
           title="WhatsApp pendente de cadastro. Ver contatos"
           href="contato.html#canais"
           data-whatsapp=""
-        >
-          <svg
+          ><svg
             aria-hidden="true"
             width="23"
             height="23"
@@ -308,314 +125,129 @@
             <path
               fill-rule="evenodd"
               d="M1 23l1.6-5.7A10.9 10.9 0 1 1 7 21.5zm6.3-3.5a9 9 0 1 0-2.7-2.6l-1 3.5zM8 6.8q1-.4 1.4.5l1 2.3q.2.4-.9 1.7 1.1 2.2 3.8 3.3l1.2-1.4q.3-.3 2.9 1 .6.3.1 1.7-1.2 2.2-4.6.9-4-1.5-6-5.5Q5.5 8.6 8 6.8"
-            ></path>
-          </svg>
-          WhatsApp
-        </a>
+            ></path></svg
+          >WhatsApp</a
+        >
       </div>
     </header>
-
     <main id="main">
-
-      <!-- ======================================== -->
-      <!-- INTRODUÇÃO DA HISTÓRIA DA EMPRESA        -->
-      <!-- ======================================== -->
-
+      <!-- Edite a introdução aqui -->
       <section class="dark memoria-intro">
         <div class="wrap">
           <small>Zequinha Refrigeração</small>
-
           <h1>Nossa história</h1>
-
-          <p>
-            Desde 1994, a Zequinha Refrigeração acompanha quem vive na
-            estrada. Na nossa oficina, cuidamos do ar-condicionado de
-            caminhões, vans e ônibus e dos sistemas de refrigeração que
-            mantêm a carga na temperatura certa durante a viagem.
-          </p>
-
-          <p>
-            Quando abrimos o álbum da Zequinha, o que chama a atenção é
-            o pátio. Onde antes havia terra vermelha e pilares de
-            concreto, hoje vemos caminhões entrando e saindo da oficina.
-            Estas sete fotografias contam um pouco dessa história.
-          </p>
+          <p>Desde 1994, a Zequinha Refrigeração acompanha quem vive na estrada. Na nossa oficina, cuidamos do ar-condicionado de caminhões, vans e ônibus e dos sistemas de refrigeração que mantêm a carga na temperatura certa durante a viagem.</p>
+          <p>Quando abrimos o álbum da Zequinha, o que chama a atenção é o pátio. Onde antes havia terra vermelha e pilares de concreto, hoje vemos caminhões entrando e saindo da oficina. Estas sete fotografias contam um pouco dessa história.</p>
         </div>
       </section>
 
-      <!-- ======================================== -->
-      <!-- LINHA DO TEMPO                           -->
-      <!-- ======================================== -->
-
-      <ol
-        class="memorias"
-        aria-label="Linha do tempo da Zequinha Refrigeração"
-      >
-
-        <!-- FOTO 01 - TEXTO À ESQUERDA -->
-
+      <!-- Cada bloco li reúne um título, um texto e uma foto. -->
+      <ol class="memorias" aria-label="Linha do tempo da Zequinha Refrigeração">
         <li>
           <div>
             <small>Registro 01</small>
-
             <h2>Título</h2>
-
-            <p>
-              Texto
-            </p>
+            <p>Descrição</p>
           </div>
-
-          <a
-            href="fotos/foto1.png"
-            aria-label="Ampliar foto — O galpão ganha forma"
-          >
-            <img
-              width="1539"
-              height="1022"
-              src="fotos/foto1.png"
-              alt="Pilares de concreto sustentam a cobertura do galpão em construção."
-              loading="eager"
-            />
+          <a href="fotos/foto1.png" aria-label="Ampliar foto do registro 01">
+            <img width="1539" height="1022" src="fotos/foto1.png" alt="Pilares de concreto sustentam a cobertura do galpão em construção." loading="eager">
           </a>
         </li>
-
-        <!-- FOTO 02 - TEXTO À DIREITA -->
-
         <li>
           <div>
             <small>Registro 02</small>
-
             <h2>Título</h2>
-
-            <p>
-              Texto
-            </p>
+            <p>Descrição</p>
           </div>
-
-          <a
-            href="fotos/foto2.png"
-            aria-label="Ampliar foto — Um caminhão no pátio"
-          >
-            <img
-              width="1536"
-              height="1024"
-              src="fotos/foto2.png"
-              alt="Caminhão verde com baú branco e vermelho ao lado da obra."
-              loading="lazy"
-            />
+          <a href="fotos/foto2.png" aria-label="Ampliar foto do registro 02">
+            <img width="1536" height="1024" src="fotos/foto2.png" alt="Caminhão verde com baú branco e vermelho ao lado da obra." loading="lazy">
           </a>
         </li>
-
-        <!-- FOTO 03 - TEXTO À ESQUERDA -->
-
         <li>
           <div>
             <small>Registro 03</small>
-
             <h2>Título</h2>
-
-            <p>
-              Texto
-            </p>
+            <p>Descrição</p>
           </div>
-
-          <a
-            href="fotos/foto3.png"
-            aria-label="Ampliar foto — A oficina vista do alto"
-          >
-            <img
-              width="2322"
-              height="1538"
-              src="fotos/foto3.png"
-              alt="Vista aérea do galpão e das carretas no pátio pavimentado."
-              loading="lazy"
-            />
+          <a href="fotos/foto3.png" aria-label="Ampliar foto do registro 03">
+            <img width="2322" height="1538" src="fotos/foto3.png" alt="Vista aérea do galpão e das carretas no pátio pavimentado." loading="lazy">
           </a>
         </li>
-
-        <!-- FOTO 04 - TEXTO À DIREITA -->
-
         <li>
           <div>
             <small>Registro 04</small>
-
             <h2>Título</h2>
-
-            <p>
-              Textp
-            </p>
+            <p>Descrição</p>
           </div>
-
-          <a
-            href="fotos/foto4.png"
-            aria-label="Ampliar foto — Nosso nome na fachada"
-          >
-            <img
-              width="2320"
-              height="1520"
-              src="fotos/foto4.png"
-              alt="Fachada da Zequinha com a antiga identificação acima dos portões."
-              loading="lazy"
-            />
+          <a href="fotos/foto4.png" aria-label="Ampliar foto do registro 04">
+            <img width="2320" height="1520" src="fotos/foto4.png" alt="Fachada da Zequinha com a antiga identificação acima dos portões." loading="lazy">
           </a>
         </li>
-
-        <!-- FOTO 05 - TEXTO À ESQUERDA -->
-
         <li>
           <div>
             <small>Registro 05</small>
-
             <h2>Título</h2>
-
-            <p>
-              Texto
-            </p>
+            <p>Descrição</p>
           </div>
-
-          <a
-            href="fotos/foto5.png"
-            aria-label="Ampliar foto — Espaço para manobrar"
-          >
-            <img
-              width="2340"
-              height="1560"
-              src="fotos/foto5.png"
-              alt="Carreta atravessada no pátio e caminhões junto às vagas cobertas."
-              loading="lazy"
-            />
+          <a href="fotos/foto5.png" aria-label="Ampliar foto do registro 05">
+            <img width="2340" height="1560" src="fotos/foto5.png" alt="Carreta atravessada no pátio e caminhões junto às vagas cobertas." loading="lazy">
           </a>
         </li>
-
-        <!-- FOTO 06 - TEXTO À DIREITA -->
-
         <li>
           <div>
             <small>Registro 06</small>
-
             <h2>Título</h2>
-
-            <p>
-              Texto
-            </p>
+            <p>Descrição</p>
           </div>
-
-          <a
-            href="fotos/foto6.png"
-            aria-label="Ampliar foto — Da rua até a oficina"
-          >
-            <img
-              width="2248"
-              height="1286"
-              src="fotos/foto6.png"
-              alt="Placa da Zequinha junto à entrada arborizada e veículos diante da oficina."
-              loading="lazy"
-            />
+          <a href="fotos/foto6.png" aria-label="Ampliar foto do registro 06">
+            <img width="2248" height="1286" src="fotos/foto6.png" alt="Placa da Zequinha junto à entrada arborizada e veículos diante da oficina." loading="lazy">
           </a>
         </li>
-
-        <!-- FOTO 07 - TEXTO À ESQUERDA -->
-
         <li>
           <div>
             <small>Registro 07</small>
-
             <h2>Título</h2>
-
-            <p>
-              Texto
-            </p>
+            <p>Descrição</p>
           </div>
-
-          <a
-            href="fotos/foto7.png"
-            aria-label="Ampliar foto — Uma nova placa na entrada"
-          >
-            <img
-              width="2180"
-              height="1240"
-              src="fotos/foto7.png"
-              alt="Placa verde da Zequinha, guindaste amarelo e caminhões no pátio."
-              loading="lazy"
-            />
+          <a href="fotos/foto7.png" aria-label="Ampliar foto do registro 07">
+            <img width="2180" height="1240" src="fotos/foto7.png" alt="Placa verde da Zequinha, guindaste amarelo e caminhões no pátio." loading="lazy">
           </a>
         </li>
-
       </ol>
-
-      <!-- ======================================== -->
-      <!-- MODAL DE AMPLIAÇÃO DAS FOTOGRAFIAS        -->
-      <!-- ======================================== -->
-
       <dialog id="ampliacao" aria-label="Foto ampliada">
-        <form method="dialog">
-          <button class="close" aria-label="Fechar">×</button>
-        </form>
-
-        <img alt="" />
-
+        <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+        <img alt="">
         <p></p>
       </dialog>
-
-      <!-- FUNCIONAMENTO DA AMPLIAÇÃO DAS FOTOS -->
-
       <script>
         const painelFoto = document.querySelector("#ampliacao");
-
-        document.querySelectorAll(".memorias a").forEach((link) => {
+        document.querySelectorAll(".memorias a").forEach(link => {
           const imagem = link.querySelector("img");
-
           function avisoFoto() {
             link.classList.add("faltante");
             link.removeAttribute("href");
             link.removeAttribute("aria-label");
             link.textContent = imagem.alt + " (Foto pendente)";
           }
-
           imagem.addEventListener("error", avisoFoto);
-
-          if (imagem.complete && !imagem.naturalWidth) {
-            avisoFoto();
-          }
-
-          link.addEventListener("click", (evento) => {
-            if (
-              !painelFoto.showModal ||
-              evento.ctrlKey ||
-              evento.metaKey
-            ) {
-              return;
-            }
-
+          if (imagem.complete && !imagem.naturalWidth) avisoFoto();
+          link.addEventListener("click", evento => {
+            if (!painelFoto.showModal || evento.ctrlKey || evento.metaKey) return;
             evento.preventDefault();
-
             const grande = painelFoto.querySelector("img");
-
             grande.src = imagem.src;
             grande.alt = imagem.alt;
-
-            painelFoto.querySelector("p").textContent = link
-              .closest("li")
-              .querySelector("h2").textContent;
-
+            painelFoto.querySelector("p").textContent = link.closest("li").querySelector("h2").textContent;
             painelFoto.showModal();
           });
         });
       </script>
-
-      <!-- ======================================== -->
-      <!-- CHAMADA PARA CONTATO                     -->
-      <!-- ======================================== -->
-
       <section class="pale">
         <div class="wrap split">
           <h2>Precisa de uma peça ou de manutenção?</h2>
-
           <div class="actions">
-            <a class="btn" href="contato.html">
-              Fale conosco
-
-              <svg
+            <a class="btn" href="contato.html"
+              >Fale conosco<svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="18"
                 height="18"
@@ -629,18 +261,14 @@
                 aria-hidden="true"
               >
                 <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
-
-            <a
+                <path d="m12 5 7 7-7 7"></path></svg></a
+            ><a
               class="btn whats"
               aria-label="WhatsApp pendente de cadastro. Ver contatos"
               title="WhatsApp pendente de cadastro. Ver contatos"
               href="contato.html#canais"
               data-whatsapp=""
-            >
-              <svg
+              ><svg
                 aria-hidden="true"
                 width="23"
                 height="23"
@@ -650,64 +278,52 @@
                 <path
                   fill-rule="evenodd"
                   d="M1 23l1.6-5.7A10.9 10.9 0 1 1 7 21.5zm6.3-3.5a9 9 0 1 0-2.7-2.6l-1 3.5zM8 6.8q1-.4 1.4.5l1 2.3q.2.4-.9 1.7 1.1 2.2 3.8 3.3l1.2-1.4q.3-.3 2.9 1 .6.3.1 1.7-1.2 2.2-4.6.9-4-1.5-6-5.5Q5.5 8.6 8 6.8"
-                ></path>
-              </svg>
-              WhatsApp
-            </a>
+                ></path></svg
+              >WhatsApp</a
+            >
           </div>
         </div>
       </section>
     </main>
-
-    <!-- ======================================== -->
-    <!-- RODAPÉ                                   -->
-    <!-- ======================================== -->
-
     <footer class="dark">
       <div class="wrap">
         <div class="foot">
           <div>
-            <a class="logo" href="index.html">
-              <img
+            <a class="logo" href="index.html"
+              ><img
                 alt="Zequinha Refrigeração"
                 loading="lazy"
                 width="196"
                 height="36"
                 src="imagens/marca/logo.svg"
-              />
-            </a>
-
+            /></a>
             <p>Refrigeração para transportes pesados e cargas.</p>
           </div>
-
           <div>
-            <a href="index.html">Início</a>
-            <a href="estoque.html">Estoque</a>
-            <a href="historia.html">Nossa História</a>
-            <a href="sobre.html">Sobre Nós</a>
-            <a href="experiencia.html">Experiência</a>
-            <a href="contato.html">Contato</a>
+            <a href="index.html">Início</a><a href="estoque.html">Estoque</a
+            ><a href="historia.html">Nossa História</a
+            ><a href="sobre.html">Sobre Nós</a
+            ><a href="experiencia.html">Experiência</a
+            ><a href="contato.html">Contato</a>
           </div>
-
           <dl data-lista="contatos"></dl>
         </div>
-
         <hr />
-
-        © Zequinha Refrigeração. Todos os direitos reservados.
+        <div class="links-legais">
+          <a href="privacidade.html">Política de privacidade</a>
+          <a href="privacidade.html#termos">Termos de uso</a>
+          <button type="button" data-preferencias hidden>Gerenciar cookies</button>
+        </div>
+        © Zequinha Refrigeração LTDA. Todos os direitos reservados.
       </div>
     </footer>
-
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-
     <a
       class="float"
       aria-label="WhatsApp pendente de cadastro. Ver contatos"
       title="WhatsApp pendente de cadastro. Ver contatos"
       href="contato.html#canais"
       data-whatsapp=""
-    >
-      <svg
+      ><svg
         aria-hidden="true"
         width="23"
         height="23"
@@ -717,8 +333,7 @@
         <path
           fill-rule="evenodd"
           d="M1 23l1.6-5.7A10.9 10.9 0 1 1 7 21.5zm6.3-3.5a9 9 0 1 0-2.7-2.6l-1 3.5zM8 6.8q1-.4 1.4.5l1 2.3q.2.4-.9 1.7 1.1 2.2 3.8 3.3l1.2-1.4q.3-.3 2.9 1 .6.3.1 1.7-1.2 2.2-4.6.9-4-1.5-6-5.5Q5.5 8.6 8 6.8"
-        ></path>
-      </svg>
-    </a>
+        ></path></svg
+    ></a>
   </body>
 </html>

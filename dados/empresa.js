@@ -1,8 +1,7 @@
 const contact = {
-  whatsapp: "",
+  get whatsapp() { return "55" + this.phone.replace(/\D/g, ""); },
   message: "Olá, Zequinha! Gostaria de saber mais sobre ",
   phone: "(49) 3324-3428",
-  email: "",
   address: "Av. Leopoldo Sander, 550 - Eldorado, Chapecó - SC, 89810-168",
   hours: "Segunda a sexta: 07:56–12:00 e 13:30–17:50\nSábados, domingos e feriados: fechado.",
   instagram: "https://www.instagram.com/zequinha.refrigeracao/",

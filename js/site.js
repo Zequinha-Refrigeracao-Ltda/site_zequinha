@@ -48,9 +48,8 @@ if (numero) {
   buscar("#sem-numero")?.replaceWith(whatsapp(), document.createTextNode(" "));
 }
 const canais = [
-  ["WhatsApp", contact.whatsapp, conversa()],
+  ["WhatsApp", contact.phone, conversa()],
   ["Telefone", contact.phone, "tel:+55" + contact.phone.replace(/\D/g, "")],
-  ["E-mail", contact.email, "mailto:" + contact.email],
   [
     "Endereço",
     contact.address,
@@ -69,7 +68,6 @@ function logoMercadoLivre() {
 }
 const simbolosContato = {
   WhatsApp: "M4 17a10 10 0 1 1 4 4l-6 1Z M8 7l2 3-1 1q1 3 4 4l1-1 3 2q-1 3-5 1T7 9Z",
-  "E-mail": "M2 5h20v14H2ZM2 6l10 8L22 6",
   Telefone: "M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4q0 2-2 2A18 18 0 0 1 3 5q0-2 2-2Z",
   Endereço: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
   Horário: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2",
@@ -117,7 +115,6 @@ schema.textContent = JSON.stringify({
     .href,
   address: contact.address || undefined,
   telephone: contact.phone || undefined,
-  email: contact.email || undefined,
   sameAs: [contact.instagram, contact.market].filter(Boolean),
 });
 document.head.append(schema);
